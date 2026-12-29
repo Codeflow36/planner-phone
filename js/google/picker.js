@@ -1,7 +1,7 @@
 // Google's own file chooser. Choosing a file here is what gives the page access to that 1 file.
-import { CONFIG } from './config.js';
+import { CONFIG } from '../config.js';
 import { getToken } from './auth.js';
-import { waitFor } from './google.js';
+import { waitFor } from './wait.js';
 
 export async function pickFile() {
   await waitFor(() => window.gapi?.load, 'Google file chooser');
