@@ -1,9 +1,9 @@
 // The page's Google settings. None of these is a password: every web page that uses Google sign-in
 // shows them. Google only accepts them from this page's own address (set in the Google Cloud console).
 export const CONFIG = {
-  clientId: '',        // OAuth client ID, ends in .apps.googleusercontent.com
+  clientId: '865133270515-emoicn8oton1rscu6bsev2qucbsjnjvd.apps.googleusercontent.com',        // OAuth client ID, ends in .apps.googleusercontent.com
   apiKey: '',          // API key for the file picker, limited to this site
-  projectNumber: '',   // Google Cloud project number (digits only)
+  projectNumber: '865133270515',   // Google Cloud project number (digits only)
   fileName: 'planner-test.json',   // made-up data for the test; the real file comes later
 };
 
