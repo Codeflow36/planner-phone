@@ -1,15 +1,15 @@
 // Google sign-in. Google gives a short pass ("access token", about 1 hour) and never a password.
-// The pass is kept in memory only, so closing the page throws it away.
-import { CONFIG, SCOPE } from './config.js';
-import { waitFor } from './google.js';
-import { load } from './store.js';
+// The pass is remembered on this phone until it runs out, so opening the page again within the hour needs no tap.
+// It only works for the files chosen in this page.
+import { CONFIG, SCOPE } from '../config.js';
+import { waitFor } from './wait.js';
+import { load, save } from '../store.js';
 
-let token = null;
-let expiresAt = 0;
+let { token, expiresAt } = load('pass') || { token: null, expiresAt: 0 };
 
 export const hasToken = () => Boolean(token) && Date.now() < expiresAt;
 export const getToken = () => (hasToken() ? token : null);
-export function forgetToken() { token = null; expiresAt = 0; }
+export function forgetToken() { token = null; expiresAt = 0; save('pass', null); }
 
 export const signInReady = () => waitFor(() => window.google?.accounts?.oauth2, 'Google sign-in');
 
@@ -28,6 +28,7 @@ export function signIn() {
         }
         token = res.access_token;
         expiresAt = Date.now() + (Number(res.expires_in) - 60) * 1000;
+        save('pass', { token, expiresAt });
         resolve();
       },
       error_callback: (err) => reject(new Error(

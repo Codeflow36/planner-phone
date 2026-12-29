@@ -13,7 +13,7 @@ async function get(path, params) {
   const res = await fetch(`${API}${path}?${new URLSearchParams(params)}`, {
     headers: { Authorization: `Bearer ${token}` },
     cache: 'no-store',
-  });
+  }).catch(() => { throw new DriveError('Could not reach Google Drive. Check the internet connection and try again.', 0); });
   if (res.ok) return res.json();
   if (res.status === 401) forgetToken();
   let reason = '';

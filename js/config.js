@@ -4,7 +4,7 @@ export const CONFIG = {
   clientId: '865133270515-emoicn8oton1rscu6bsev2qucbsjnjvd.apps.googleusercontent.com',        // OAuth client ID, ends in .apps.googleusercontent.com
   apiKey: 'AIzaSyAxON_R0hrc50pAEu6IahEIXZQE0Sd4FUU',          // API key for the file picker, limited to this site
   projectNumber: '865133270515',   // Google Cloud project number (digits only)
-  fileName: 'planner-test.json',   // made-up data for the test; the real file comes later
+  fileName: 'todo-data.json',   // the planner's data file, shared with this Google account as Viewer
 };
 
 // Per-file access: the page can open only the files chosen in Google's picker.

@@ -1,10 +1,15 @@
 {
-  "name": "Planner phone view",
+  "id": "./",
+  "name": "Life Planner",
   "short_name": "Planner",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#17493f",
   "theme_color": "#17493f",
-  "icons": [{ "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }
