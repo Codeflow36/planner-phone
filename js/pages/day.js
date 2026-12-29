@@ -1,10 +1,10 @@
 import { addDays, clock12, format, shortDate, weekStart } from '../dates.js';
-import { bar, count, empty, esc, foldCard, pill, project, taskRow } from '../html.js';
+import { bar, count, empty, esc, foldCard, pill, project, taskRow, tick } from '../html.js';
 import { bedtime, isDone, streak } from '../rules/habits.js';
 import { eventsOn } from '../rules/repeat.js';
 import { byNeed, isRest, movedFrom, mustWin, tasksOn } from '../rules/tasks.js';
 
-export const winCard = (t) => (t ? `<section class="card win ${t.status === 'done' ? 'on' : ''}"><span class="tick" role="img" aria-label="${t.status === 'done' ? 'Done' : 'Not done'}"></span><div><p>Today's must-win</p><h2>${esc(t.title)}</h2></div></section>` : '');
+export const winCard = (t) => (t ? `<section class="card win ${t.status === 'done' ? 'on' : ''}">${tick('tick', t.id, t.status === 'done', t.title)}<div><p>Today's must-win</p><h2>${esc(t.title)}</h2></div></section>` : '');
 
 function week(ui, today) {
   const from = weekStart(ui.day);
@@ -25,7 +25,7 @@ const habits = (d, k) => (d.habits.length ? `<div class="habits">${d.habits.map(
   const bed = bedtime(h, k);
   const n = streak(d, h, k);
   const note = bed ? `Bed by ${clock12(bed)}` : n ? `${n} day streak` : h.time ? clock12(h.time) : '';
-  return `<div class="card ${isDone(d, h, k) ? 'on' : ''}"><span class="tick" role="img" aria-label="${isDone(d, h, k) ? 'Done' : 'Not done'}"></span><span><b>${esc(h.name)}</b><span class="m">${note}</span></span></div>`;
+  return `<div class="card ${isDone(d, h, k) ? 'on' : ''}">${tick('habit', h.id, isDone(d, h, k), h.name)}<span><b>${esc(h.name)}</b><span class="m">${note}</span></span></div>`;
 }).join('')}</div>` : '');
 
 export function dayPage({ d, ui, today }) {

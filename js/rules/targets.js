@@ -15,7 +15,7 @@ export const weekTargets = (d, week) => inProjectOrder(d, d.weekTargets.filter((
 export const monthTargets = (d, month) => inProjectOrder(d, d.monthTargets.filter((t) => t.month === month));
 
 // The target a task counts toward on a day: that week's for its project, else that month's.
-function autoTarget(d, t) {
+export function autoTarget(d, t) {
   const name = String(t.project || '').trim().toLowerCase();
   const pick = (rows) => {
     const mine = rows.filter((x) => x.categoryId === t.categoryId && x.status !== 'missed');

@@ -5,6 +5,7 @@ export const CONFIG = {
   apiKey: 'AIzaSyAxON_R0hrc50pAEu6IahEIXZQE0Sd4FUU',          // API key for the file picker, limited to this site
   projectNumber: '865133270515',   // Google Cloud project number (digits only)
   fileName: 'todo-data.json',   // the planner's data file, shared with this Google account as Viewer
+  phoneFileName: 'phone-changes.json',   // what is added or ticked here, shared as Editor; the laptop planner brings it in
 };
 
 // Per-file access: the page can open only the files chosen in Google's picker.
