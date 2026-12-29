@@ -1,0 +1,10 @@
+{
+  "name": "Planner phone view",
+  "short_name": "Planner",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17493f",
+  "theme_color": "#17493f",
+  "icons": [{ "src": "img/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

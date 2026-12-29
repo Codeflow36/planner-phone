@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#17493f">
+  <title>Planner phone view</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://accounts.google.com/gsi/client" async></script>
+  <script src="https://apis.google.com/js/api.js" async></script>
+</head>
+<body>
+  <main>
+    <h1>Connection test</h1>
+    <p class="intro">Checks that this phone can read the shared planner file. It only reads. It never changes the file.</p>
+    <ol id="checks" class="card" aria-live="polite"></ol>
+    <p id="message" class="card message" role="alert" hidden></p>
+    <button id="go" class="primary" type="button">Connect to Google</button>
+    <button id="pick" class="second" type="button" hidden>Choose the file</button>
+    <section class="card" id="history-box" hidden>
+      <h2>Past readings</h2>
+      <ul id="history"></ul>
+    </section>
+    <p class="foot"><a href="privacy.html">Privacy</a></p>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
