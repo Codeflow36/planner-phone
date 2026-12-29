@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.0] - 2026-12-29
+### Added
+- Add tasks, notes and deadlines with the + button, and tick tasks, the must-win and habits.
+- Changes go into a small file of their own, `phone-changes.json`. The laptop planner (v0.62.0 or later) brings them in. The planner's file is still never written to.
+- The top of the page shows how many changes are waiting for the laptop or not sent yet. Changes made without internet are kept and sent later.
+
 ## [0.2.0] - 2026-12-29
 ### Added
 - The real pages in the Summit look, view only: Home, Today, Plan (this week and month, and each year), Notes, Dates, Time, Money.

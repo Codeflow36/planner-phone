@@ -19,12 +19,15 @@ export function foldCard(ui, key, { name, color }, right, body) {
   return `<section class="card proj ${shut ? 'shut' : ''}" style="--c:${color}"><button class="top" data-a="fold" data-v="${esc(key)}" aria-expanded="${!shut}"><h3>${esc(name)}</h3><span class="m">${right}</span><i class="arr"></i></button>${shut ? '' : body}</section>`;
 }
 
+// A round tick you can tap. what = the action, id = the task or habit.
+export const tick = (what, id, done, label) => `<button class="tick" data-a="${what}" data-v="${esc(id)}" aria-pressed="${done}" aria-label="Done: ${esc(label)}"></button>`;
+
 export function taskRow(t, { showProject } = {}) {
   const done = t.status === 'done';
   const tags = [t.priority === 'high' && pill('High', 'bad'), t.status === 'doing' && pill('Doing', 'warn'),
     showProject && `<span><i class="dot" style="--c:${showProject.color}"></i> ${esc(showProject.name)}</span>`,
     t.project && `<span>${esc(t.project)}</span>`, t.estMin ? `<span>${t.estMin} min</span>` : ''].filter(Boolean).join('');
-  return `<li class="task ${done ? 'on' : ''}"><span class="tick" role="img" aria-label="${done ? 'Done' : 'Not done'}"></span><div class="t"><span>${esc(t.title)}</span>${tags ? `<div class="tags">${tags}</div>` : ''}</div></li>`;
+  return `<li class="task ${done ? 'on' : ''}">${tick('tick', t.id, done, t.title)}<div class="t"><span>${esc(t.title)}</span>${tags ? `<div class="tags">${tags}</div>` : ''}</div></li>`;
 }
 
 // Web addresses in notes become links. The text is escaped first, so nothing else can turn into HTML.

@@ -3,14 +3,14 @@ import { CONFIG } from '../config.js';
 import { getToken } from './auth.js';
 import { waitFor } from './wait.js';
 
-export async function pickFile() {
+export async function pickFile(name) {
   await waitFor(() => window.gapi?.load, 'Google file chooser');
   await new Promise((resolve, reject) => window.gapi.load('picker', { callback: resolve, onerror: () => reject(new Error('The file chooser did not load.')) }));
   const { picker } = window.google;
   const shared = new picker.DocsView(picker.ViewId.DOCS)
     .setOwnedByMe(false)
     .setMode(picker.DocsViewMode.LIST)
-    .setQuery(CONFIG.fileName);
+    .setQuery(name);
 
   return new Promise((resolve, reject) => {
     const box = new picker.PickerBuilder()
@@ -19,7 +19,7 @@ export async function pickFile() {
       .setOAuthToken(getToken())
       .setDeveloperKey(CONFIG.apiKey)
       .setAppId(CONFIG.projectNumber)
-      .setTitle(`Choose ${CONFIG.fileName}`)
+      .setTitle(`Choose ${name}`)
       .setSize(Math.min(window.innerWidth - 16, 900), Math.min(window.innerHeight - 32, 650))
       .setCallback((data) => {
         const action = data[picker.Response.ACTION];
