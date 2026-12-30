@@ -2,7 +2,8 @@
 import { CONFIG } from './config.js';
 import { clock, format, shortDate, toKey } from './dates.js';
 import { hasToken, signIn, signInReady } from './google/auth.js';
-import { drawMountain, isLightSky } from './mountain.js';
+import { timeOfDay } from './picture/clock.js';
+import { drawScene, edgeColor } from './picture/scene.js';
 import { addBox, formChange, linkBox, newForm } from './pages/add.js';
 import { dayPage } from './pages/day.js';
 import { homePage, steps } from './pages/home.js';
@@ -64,7 +65,10 @@ function draw(toTop) {
   const page = plan ? ui.tab : 'home';
   const main = $('main');
   const y = main.scrollTop;
-  document.body.className = `on-${page}${page === 'home' && isLightSky() ? ' lightsky' : ''}`;
+  const time = timeOfDay();
+  document.body.className = `on-${page}`;
+  document.documentElement.dataset.time = time;
+  document.querySelector('meta[name=theme-color]').content = edgeColor(time, page === 'home');
   $('title').textContent = plan ? title() : 'Life Planner';
   $('back').hidden = !plan || page in TABS;
   $('sync').hidden = !plan;
@@ -78,7 +82,7 @@ function draw(toTop) {
   const tabs = Object.entries(TABS).map(([k, label]) => `<button data-a="tab" data-v="${k}" ${k === page || (k === 'home' && !(page in TABS)) ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>${label}</button>`);
   tabs.splice(2, 0, '<button id="plus" data-a="add" aria-label="Add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>');
   $('nav').innerHTML = tabs.join('');
-  if (page === 'home') drawMountain($('scene'), ...(plan ? steps(plan, today) : [0, 6]));
+  drawScene($('scene'), time, page === 'home', ...(plan ? steps(plan, today) : [0, 6]));
   drawSheet();
 }
 

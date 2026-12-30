@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.0] - 2026-12-30
+### Changed
+- New look, "Above the clouds": the mountain stands in a sea of clouds with green hills, and the whole page follows the clock (dawn, day, sunset, night). It replaces the all-green Summit look.
+- Every page has a picture behind it, not only Home.
+- The colours no longer follow the phone's dark mode, which could make words hard to read.
+
 ## [0.3.0] - 2026-12-29
 ### Added
 - Add tasks, notes and deadlines with the + button, and tick tasks, the must-win and habits.
