@@ -19,7 +19,7 @@ This repository holds only design and code. **Never add planner data here: the p
 | `js/plan.js` | Prepares the copy the pages show (moves unfinished tasks to today, like the laptop does) |
 | `js/rules/` | The planner's rules: tasks, targets, dates, habits, time, money, notes. `changes.js` = what each change does, the same as the laptop's `js/state-phone.js` |
 | `js/pages/` | What each page shows |
-| `js/mountain.js` | The Summit picture |
+| `js/picture/` | The picture: `clouds.js` draws it at dawn, day, sunset and night, `clock.js` picks the time, `scene.js` puts it on the page and moves the hiker |
 | `js/app.js` | Start-up, taps, drawing |
 | `css/` | `base.css` = shared look, `pages.css` = parts of 1 page |
 
