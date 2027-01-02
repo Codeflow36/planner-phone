@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.1] - 2027-01-02
+### Changed
+- New home screen icon and tab icon: Wink, the same face as on the laptop planner.
+
 ## [0.4.0] - 2026-12-30
 ### Changed
 - New look, "Above the clouds": the mountain stands in a sea of clouds with green hills, and the whole page follows the clock (dawn, day, sunset, night). It replaces the all-green Summit look.
